@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Semester Planner for LUMS</title>
+<meta name="description" content="An unofficial, free semester and degree planner for LUMS students. A prototype. Runs in your browser and keeps your data on your device.">
+<meta name="theme-color" content="#123d31">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<!-- This page loads nothing from any other website. No fonts, no scripts, no trackers. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<style>
+:root{color-scheme:light;--g:#123d31;--g2:#1d7a5c;--ink:#16211d;--mut:#55655e;--line:#dfe6e2;--amb:#f6ecd0;--ambk:#7a5300;--bad:#a5341f;--tint:#f3f7f5}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;line-height:1.1;letter-spacing:-.01em;margin:0}
+a{color:var(--g2)}
+img{max-width:100%;height:auto;display:block}
+.in{max-width:1120px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band{background:var(--g);color:#fff}
+.band .in{padding-top:40px;padding-bottom:36px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:center}
+.band h1{font-size:clamp(34px,5vw,50px)}
+.band p{margin:14px 0 0;color:#d9e8e1;font-size:18px;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-block;padding:12px 18px;border-radius:8px;font-weight:600;text-decoration:none;border:1.5px solid #fff;color:#fff}
+.btn.pri{background:#fff;color:var(--g)}
+.btn:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
+.stamp{background:var(--amb);color:#3b2a00;border-radius:10px;padding:18px 20px;border:2px solid #e2c770}
+.stamp h2{font-size:22px;color:var(--ambk)}
+.stamp ul{margin:10px 0 0;padding-left:20px}
+.stamp li{margin:4px 0}
+.tour{background:var(--tint);border-bottom:1px solid var(--line)}
+.tour .in{padding-top:28px;padding-bottom:28px}
+.tour img{border:1px solid var(--line);border-radius:10px;width:100%;box-shadow:0 8px 28px rgba(18,61,49,.12)}
+.tour p{margin:10px 0 0;color:var(--mut);font-size:14px}
+section .in{padding-top:44px;padding-bottom:8px}
+h2.h{font-size:30px;margin-bottom:6px}
+.sub{color:var(--mut);margin:0 0 20px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px;background:#fff;min-width:0}
+.card h3{font-size:20px;margin-bottom:6px}
+.card p{margin:6px 0 0}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--g2);background:var(--tint);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.rows{border-top:1px solid var(--line)}
+.rows div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rows b{font-family:Georgia,serif;font-size:17px}
+ol.steps{margin:0;padding-left:22px}
+ol.steps li{margin:8px 0}
+.never b{color:var(--bad)}
+.shot{border:1px solid var(--line);border-radius:10px}
+code{background:var(--tint);padding:1px 5px;border-radius:4px;font-size:14px;overflow-wrap:anywhere}
+footer{margin-top:48px;border-top:1px solid var(--line);background:var(--tint)}
+footer .in{padding-top:22px;padding-bottom:28px;color:var(--mut);font-size:14px}
+@media (max-width:820px){.band .in{grid-template-columns:1fr;padding-top:28px}.g3,.g2{grid-template-columns:1fr}.rows div{grid-template-columns:1fr;gap:2px}}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="in">
+  <div>
+    <h1>Semester Planner for LUMS</h1>
+    <p>Grades, deadlines, timetable clashes, exam dates and a four-year plan, in one page that runs on your own device.</p>
+    <div class="btns">
+      <a class="btn pri" href="planner.html">Open the planner</a>
+      <a class="btn" href="planner.html" download="planner.html">Download it</a>
+      <a class="btn" id="gh" href="#use" hidden>Source on GitHub</a>
+    </div>
+  </div>
+  <div class="stamp" role="note">
+    <h2>Prototype. Read this first.</h2>
+    <ul>
+      <li>A student's <b>learning project</b>. An AI (Claude) wrote the code.</li>
+      <li><b>It can be wrong.</b> Check what matters on LMS, Zambeel and your handbook.</li>
+      <li><b>Not</b> an official LUMS tool.</li>
+    </ul>
+  </div>
+</div></header>
+
+<div class="tour"><div class="in">
+  <img src="assets/tour.gif" width="896" height="576" alt="A tour of the planner: the three setup steps, the semester timetable, a clash being fixed with one button, the four-year degree plan, the More menu and the privacy screen.">
+  <p>The tour uses an invented class schedule.</p>
+</div></div>
+
+<section><div class="in">
+  <h2 class="h">What it does</h2>
+  <p class="sub">Plan from the degree down to today.</p>
+  <div class="rows">
+    <div><b>Grades</b><span>A projected letter for each course, and the score you need on what is left.</span></div>
+    <div><b>My semester</b><span>Your week as a timetable, from the Registrar's class schedule. Clashes are flagged and fixed with one button.</span></div>
+    <div><b>Exam dates</b><span>From the final exam schedule, or predicted from the exam matrix before it is out.</span></div>
+    <div><b>Checks</b><span>Clashes, two finals on one day, missing prerequisites, anti-requisites and credit limits.</span></div>
+    <div><b>Four-year plan</b><span>Every term checked against your requirement blocks, with a GPA forecast. Blocks are pre-filled for 21 programmes.</span></div>
+    <div><b>Weekly check</b><span>Once a week it asks you to confirm that no date or graded component is missing.</span></div>
+    <div><b>To-do list</b><span>Your own list, with due dates, beside your timetable.</span></div>
+    <div><b>LMS and Zambeel</b><span>Reads your marks, timetable and due dates after you sign in yourself. Read-only.</span></div>
+  </div>
+</div></section>
+
+<section id="use"><div class="in">
+  <h2 class="h">Three ways to use it</h2>
+  <p class="sub">The same file each time. Start with the first.</p>
+  <div class="g3">
+    <div class="card"><span class="tag">30 seconds</span><h3>In your browser</h3><p>Press <a href="planner.html">Open the planner</a>. It starts with an example student. Works on a phone: use “Add to Home Screen” for an icon.</p></div>
+    <div class="card"><span class="tag">Offline</span><h3>On your computer</h3><p><a href="planner.html" download="planner.html">Download</a> the one file, keep it in Documents, and double-click it.</p></div>
+    <div class="card"><span class="tag">Optional</span><h3>Your own Claude copy</h3><p>Adds one-button sync and the same planner on every device. The first two ways need no Claude at all. <a id="readme" href="#use">Steps</a>.</p></div>
+  </div>
+</div></section>
+
+<section><div class="in">
+  <div class="g2">
+    <div>
+      <h2 class="h">Set up in three steps</h2>
+      <p class="sub">About five minutes. One file is enough to start.</p>
+      <ol class="steps">
+        <li><b>About you.</b> Pick your programme and the year you started.</li>
+        <li><b>Your files.</b> Drop in the class schedule. Add the exam schedule, course memo and your outlines if you have them.</li>
+        <li><b>Your courses.</b> Tick what you are taking. Sections that fit together are picked for you.</li>
+      </ol>
+      <p class="sub" style="margin-top:14px">No files to hand? Step 2 has a made-up schedule to try.</p>
+    </div>
+    <img class="shot" src="assets/screenshot-semester.png" width="1120" height="720" alt="My semester: a notice that two classes clash, with a button to fix it, above the week drawn as a timetable.">
+  </div>
+</div></section>
+
+<section id="privacy"><div class="in">
+  <h2 class="h">Your privacy</h2>
+  <p class="sub">You do not have to take this on trust. The last row says how to check.</p>
+  <div class="rows">
+    <div><b>No server</b><span>No sign-up, no analytics, no tracking. The author cannot see anything you enter.</span></div>
+    <div><b>Your planner</b><span>Saved in your browser on your device. In your own Claude copy, it is saved in your Claude account.</span></div>
+    <div><b>Your files</b><span>Outlines and registrar files are read inside your browser. They are never uploaded.</span></div>
+    <div class="never"><b>Your password</b><span>The planner never sees it. You sign in on the real LUMS pages.</span></div>
+    <div><b>The internet</b><span>The planner downloads its fonts and a PDF reader. It tells the browser to block every other connection.</span></div>
+    <div><b>Check it</b><span>Press F12, open the Network tab and use the planner. Or load it and turn off Wi-Fi. Full details in <a id="priv" href="#privacy">PRIVACY.md</a>.</span></div>
+  </div>
+</div></section>
+
+<section><div class="in">
+  <div class="g2">
+    <img class="shot" src="assets/screenshot-degree.png" width="1120" height="720" alt="The Degree screen: credits per term coloured by requirement, with the CGPA forecast above.">
+    <div>
+      <h2 class="h">Honest limits</h2>
+      <p class="sub">What it cannot do, and what was never tested.</p>
+      <ol class="steps">
+        <li>Only BS Computer Science has a course list built in. Other programmes get requirement blocks from the 2026–27 handbook, which you must check against yours.</li>
+        <li>It cannot see seats, holds or department consent. Use Zambeel for those.</li>
+        <li>Sync needs a computer, and can break when LMS or Zambeel change.</li>
+        <li>Registrar files get reissued. Add the new one when a time changes.</li>
+        <li>Not tested on a real Mac, a real phone, Firefox or Safari.</li>
+      </ol>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="in">
+  <h2 class="h">Thanks</h2>
+  <p style="max-width:46em;margin:8px 0 0"><b>Nook, by Hamza Ahsan</b>, showed what a student organiser for LMS and Zambeel could do, and this planner grew out of using it. The semester screen borrows ideas from <a href="https://lumsproplanner.com/" rel="noopener">LUMS Pro Planner</a>, which you should use for live seats, swaps and the Zambeel cart. This project is separate from both.</p>
+</div></section>
+
+<footer><div class="in">
+  Unofficial. Not affiliated with or endorsed by LUMS or Anthropic. Free to use and change under the MIT licence. Check every rule, cutoff and deadline with your instructor, your department or the Registrar.
+</div></footer>
+
+<script>
+// On GitHub Pages, work out where the source lives from this page's own address. Nothing is sent anywhere.
+(function(){ try{ var m=/^([a-z0-9-]+)\.github\.io$/i.exec(location.hostname); if(!m) return;
+  var repo=location.pathname.split('/').filter(Boolean)[0]||(m[1]+'.github.io'), base='https://github.com/'+m[1]+'/'+repo;
+  var g=document.getElementById('gh'); g.href=base; g.hidden=false;
+  document.getElementById('readme').href=base+'/blob/main/docs/CLAUDE_COPY.md';
+  document.getElementById('priv').href=base+'/blob/main/docs/PRIVACY.md'; }catch(e){} })();
+</script>
+</body>
+</html>

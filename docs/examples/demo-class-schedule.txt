@@ -1,0 +1,27 @@
+DEMONSTRATION FILE. Every time and name below is invented. It is not a LUMS document.
+Class Schedule
+Semester: Spring 2027 (LUMS) Session Dates: 11-Jan-2027 to 30-Apr-2027
+Course Title Credits Component Section Session Days Start End Instructor
+BIO 100 Biology Laboratory 1 LAB 1 16W M 10:00AM 12:50PM Instructor A
+LAB 2 16W T 2:00PM 4:50PM Instructor A
+BIO 101 Introductory Biology 3 LEC 1 16W MW 5:00PM 6:15PM Instructor B
+LEC 2 16W TR 9:30AM 10:45AM Instructor B
+CHEM 100 Experimental Chemistry 1 LAB 1 16W R 10:00AM 12:50PM Instructor C
+LAB 2 16W W 8:00AM 10:50AM Instructor C
+CS 200 Introduction to Programming 4 LEC 1 16W MW 3:30PM 4:45PM Instructor D
+LAB 1 16W M 11:00AM 1:50PM Instructor D
+LEC 2 16W TR 11:00AM 12:15PM Instructor D
+LAB 2 16W F 8:00AM 10:50AM Instructor D
+MATH 120 Linear Algebra with Differential Equations 3 LEC 1 16W MW 3:30PM 4:45PM Instructor E
+LEC 2 16W TR 5:00PM 6:15PM Instructor E
+PHY 104 Modern Physics 4 LEC 1 16W MW 2:00PM 3:15PM Instructor F
+RAC 1 16W R 1:00PM 1:50PM Instructor F
+LEC 2 16W TR 3:30PM 4:45PM Instructor F
+RAC 2 16W F 5:00PM 5:50PM Instructor F
+SSE 101 Freshmen Tutorials 0.5 LEC 1 16W F 11:00AM 12:50PM TBA
+SS 102 Pakistan Studies: Culture and Heritage 2 LEC 1 16W M 8:00AM 9:50AM Instructor G
+LEC 2 16W F 2:00PM 3:50PM Instructor G
+LEC 3 16W T 10:00AM 11:50AM Instructor H
+ECON 100 Principles of Economics 4 LEC 1 16W MW 9:30AM 10:45AM Instructor I
+LEC 2 16W TR 2:00PM 3:15PM Instructor I
+CS 202 Data Structures 4 LEC 1 16W MW 12:30PM 1:45PM Instructor J
